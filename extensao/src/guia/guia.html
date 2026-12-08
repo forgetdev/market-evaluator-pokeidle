@@ -15,7 +15,7 @@
     <a href="#leitura">Ler o card</a>
     <a href="#avisos">Avisos</a>
     <a href="#chave" class="nav-destaque">Análise por IA</a>
-    <a href="#barra">Pílula</a>
+    <a href="#barra">Botão</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
 </header>
@@ -42,7 +42,7 @@
       <b>Junte vendas para comparar.</b> Na primeira vez os cards mostram <span class="tag cinza">SEM COMP.</span>, porque a extensão ainda não viu vendas parecidas. Para resolver:
       <ul>
         <li>navegue pelo <b>Histórico Global</b> do Mercado; cada página vista entra na base;</li>
-        <li>ou abra a pílula e clique em <span class="mini azul">+10 pags</span>, que puxa 10 páginas de uma vez;</li>
+        <li>ou abra o botão <b>Market Evaluator</b> e clique em <span class="mini azul">+10 pags</span>, que puxa 10 páginas de uma vez;</li>
         <li>ou ligue a <b>Auto-busca</b> no ícone da extensão, que procura vendas de cada espécie da vitrine sozinha.</li>
       </ul>
     </li>
@@ -117,7 +117,7 @@
     <li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>aistudio.google.com/apikey</b></a> e entre com sua conta Google.</li>
     <li>Clique em <b>Create API key</b> (Criar chave de API). Se pedir um projeto, aceite o que ele sugerir.</li>
     <li>Copie a chave que aparece. Ela começa com <code>AIza</code>.</li>
-    <li>No Mercado, clique na botão <b>Market Evaluator</b> ao lado do Refresh (ou no ícone da extensão na barra do navegador).</li>
+    <li>No Mercado, clique no botão <b>Market Evaluator</b> ao lado do Refresh (ou no ícone da extensão na barra do navegador).</li>
     <li>Cole no campo <b>API Key</b> e clique em <b>Salvar</b>.</li>
     <li>Pronto: no Mercado, clique em <b>Auditar Ficha (IA)</b> em qualquer card.</li>
   </ol>
@@ -134,8 +134,8 @@
 </section>
 
 <section id="barra" class="bloco">
-  <h2><span class="num">5</span> A pílula do Mercado</h2>
-  <p>A extensão fica encaixada na barra de filtros do Mercado, ao lado do <b>Refresh</b>, e some quando o Mercado fecha: nada fica por cima do jogo ou do chat. <b>Clique</b> na pílula para abrir o menu; clique fora para fechar.</p>
+  <h2><span class="num">5</span> O botão no Mercado</h2>
+  <p>A extensão fica encaixada na barra de filtros do Mercado, ao lado do <b>Refresh</b>, e some quando o Mercado fecha: nada fica por cima do jogo ou do chat. <b>Clique</b> no botão para abrir o menu; clique fora para fechar.</p>
   <div class="barra-demo"><span class="pilula"><i class="ponto" style="background: var(--verde)"></i><b class="ouro-txt">Market Evaluator</b> <span class="dim">▸</span></span></div>
   <p class="nota">A bolinha fica verde com o HUD ligado, amarela enquanto busca vendas e cinza com o HUD desligado.</p>
   <table class="tabela">
@@ -157,8 +157,8 @@
 
 <section id="duvidas" class="bloco">
   <h2><span class="num">7</span> Dúvidas comuns</h2>
-  <details><summary>Todos os cards mostram SEM COMP.</summary><p>A base ainda está vazia ou não tem vendas parecidas. Navegue no Histórico Global ou use <b>+10 pags</b> na pílula. Pokémons raros (nível muito alto, shiny com poucas vendas) podem continuar sem comparação.</p></details>
-  <details><summary>A pílula aparece, mas os cards ficam sem marcação</summary><p>Recarregue a página do jogo (F5). Se usava a versão userscript no Tampermonkey, desative-a: as duas juntas atrapalham. No Firefox, confira se a extensão tem permissão para o site pokeidle.io (ícone 🧩 › permitir no site).</p></details>
+  <details><summary>Todos os cards mostram SEM COMP.</summary><p>A base ainda está vazia ou não tem vendas parecidas. Navegue no Histórico Global ou use <b>+10 pags</b> no botão Market Evaluator. Pokémons raros (nível muito alto, shiny com poucas vendas) podem continuar sem comparação.</p></details>
+  <details><summary>O botão aparece, mas os cards ficam sem marcação</summary><p>Recarregue a página do jogo (F5). Se usava a versão userscript no Tampermonkey, desative-a: as duas juntas atrapalham. No Firefox, confira se a extensão tem permissão para o site pokeidle.io (ícone 🧩 › permitir no site).</p></details>
   <details><summary>Por que um pokémon barato aparece como BARATO (DEFEITO)?</summary><p>O preço baixo é explicado por um defeito real, como IV de ataque muito baixo. A nota do jogo não mostra isso, então a extensão avisa para você não comprar achando que é pechincha.</p></details>
   <details><summary>A IA discordou do card</summary><p>O card compara com vendas parecidas; a IA lê a ficha inteira. Se discordar, ela explica o motivo. Com confiança média (~Aprox), trate os dois como estimativa.</p></details>
   <details><summary>Uso o PokeIdle pelo Hubzy</summary><p>No Hubzy, instale por <b>Outras formas de instalar › Arquivo .crx ou .zip</b> (ou <b>Pasta da extensão</b>). Se o ícone da extensão não aparecer lá, use a botão <b>Market Evaluator</b> na barra do Mercado: ela tem todas as opções, inclusive o campo da API Key.</p></details>
