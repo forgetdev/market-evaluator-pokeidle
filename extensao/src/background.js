@@ -9,20 +9,24 @@ const GEMINI_HOST = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
 // Abre o guia de uso embutido (so ancoras conhecidas)
 const GUIDE_HASHES = ['', 'comecar', 'leitura', 'avisos', 'chave', 'barra', 'backup', 'duvidas', 'privacidade'];
+// Devolve true se a aba abriu (o content.js usa isso para cair no plano B se falhar)
 async function openGuide(hash) {
   const h = GUIDE_HASHES.includes(hash) ? hash : '';
   try {
+    if (!chrome.tabs || typeof chrome.tabs.create !== 'function') return false;
     await chrome.tabs.create({ url: chrome.runtime.getURL('guia/guia.html' + (h ? '#' + h : '')) });
+    return true;
   } catch (e) {
     console.warn('[PI] nao abriu o guia:', e);
+    return false;
   }
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || sender.id !== chrome.runtime.id) return false;
   if (msg.type === 'OPEN_GUIDE') {
-    openGuide(String(msg.hash || '')).catch(() => {});
-    return false;
+    openGuide(String(msg.hash || '')).then((ok) => sendResponse({ ok }));
+    return true; // resposta assincrona
   }
   if (msg.type !== 'AUDIT_GEMINI') return false;
   const model = String(msg.model || '');

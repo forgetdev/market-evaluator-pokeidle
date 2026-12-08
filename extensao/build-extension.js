@@ -38,6 +38,8 @@ const constLine = (name) => {
   return m[0];
 };
 const version = (/@version\s+([0-9.]+)/.exec(us) || fail('@version ausente'))[1];
+const constVersion = (/const VERSION = '([0-9.]+)'/.exec(us) || [])[1];
+if (constVersion !== version) fail('VERSION (' + constVersion + ') diferente do @version (' + version + ') no userscript');
 const KEYS = {
   STORAGE_KEY: constStr('STORAGE_KEY'),
   CACHE_KEY: constStr('CACHE_KEY'),
@@ -98,10 +100,21 @@ swap(
   "const KEY_WHERE = 'Depois clique na botao Market Evaluator (barra do Mercado, ao lado do Refresh) e cole no campo API Key.';",
   "const KEY_WHERE = 'Depois cole no campo API Key da botao Market Evaluator (barra do Mercado) ou do icone da extensao.';"
 );
+// Ajuda da chave: abre o guia embutido; se o background nao confirmar (ex.: navegador sem chrome.tabs,
+// como alguns hubs), abre direto a pagina de chaves do Google AI Studio.
 swap(
   'abrir ajuda da chave',
-  "    window.open('https://aistudio.google.com/apikey', '_blank', 'noopener');\n",
-  "    chrome.runtime.sendMessage({ type: 'OPEN_GUIDE', hash: 'chave' }).catch(() => {});\n"
+  "  function openKeyHelp() {\n    openUrl('https://aistudio.google.com/apikey');\n  }\n",
+  "  function openKeyHelp() {\n" +
+    "    const fallback = () => openUrl('https://aistudio.google.com/apikey');\n" +
+    "    try {\n" +
+    "      chrome.runtime\n" +
+    "        .sendMessage({ type: 'OPEN_GUIDE', hash: 'chave' })\n" +
+    "        .then((r) => { if (!r || !r.ok) fallback(); }, fallback);\n" +
+    "    } catch (e) {\n" +
+    "      fallback();\n" +
+    "    }\n" +
+    "  }\n"
 );
 // Contador de alts visivel no popup
 swap(

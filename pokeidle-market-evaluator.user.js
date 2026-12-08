@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         PokeIdle Market Evaluator v5.3 (KNN + Decomposicao + HUD)
+// @name         PokeIdle Market Evaluator v5.3.1 (KNN + Decomposicao + HUD)
 // @namespace    http://tampermonkey.net/
-// @version      5.3
+// @version      5.3.1
 // @description  Motor KNN com decomposicao de extras, indice de confianca, HUD limpo e IA auditora
 // @match        https://pokeidle.io/*
 // @run-at       document-start
@@ -11,12 +11,14 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_setClipboard
+// @grant        GM_openInTab
 // @connect      generativelanguage.googleapis.com
 // ==/UserScript==
 
 (function () {
   'use strict';
 
+  const VERSION = '5.3.1'; // igual ao @version (o build confere)
   const GEMINI_MODEL = 'gemini-3.5-flash-lite';
   const STORAGE_KEY = 'pi_market_sales_v3';
   const CACHE_KEY = 'pi_market_species_cache_v1';
@@ -2215,8 +2217,24 @@
   // Plano B gratuito: copia o prompt para colar em qualquer chat de IA
   // Onde o usuario cadastra a chave e como abrir a ajuda (o build da extensao troca estes dois)
   const KEY_WHERE = 'Depois clique na botao Market Evaluator (barra do Mercado, ao lado do Refresh) e cole no campo API Key.';
+  // Abre um link numa aba nova. GM_openInTab (Tampermonkey) nao e afetado pelo jogo nem por bloqueador de pop-up;
+  // sem ele, usa um <a target=_blank> clicado dentro do gesto do usuario.
+  function openUrl(url) {
+    if (typeof GM_openInTab === 'function') {
+      GM_openInTab(url, { active: true, insert: true });
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
   function openKeyHelp() {
-    window.open('https://aistudio.google.com/apikey', '_blank', 'noopener');
+    openUrl('https://aistudio.google.com/apikey');
   }
 
   // Bloco que destaca a opcao de API Key (mostrado quando o usuario ainda nao tem chave)
@@ -2804,7 +2822,7 @@
     const head = document.createElement('div');
     head.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;gap:6px;';
     const title = document.createElement('b');
-    title.textContent = 'Market Evaluator v5.3';
+    title.textContent = 'Market Evaluator v' + VERSION;
     title.style.color = 'var(--ouro, #e2a93f)';
     const status = document.createElement('span');
     status.style.cssText = 'font-size:11px;color:var(--vao-dim, #c9a9b4);text-align:right;';
