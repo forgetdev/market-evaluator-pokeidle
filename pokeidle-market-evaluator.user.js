@@ -2497,37 +2497,67 @@
         line2 = nn > 0 ? 'So ' + nn + ' venda(s) proxima(s): clique +10 pags' : 'Sem comparavel: clique +10 pags';
       }
 
-      const warnHtml = ev.warn
-        ? '<div style="margin-top:2px;color:var(--laranja, #f0a03c);font-size:11px;font-weight:600;text-align:center;">! ' + ev.warn + '</div>'
-        : '';
+      // Monta o quadro criando elementos (nada de HTML em string): textos entram como texto puro, cores como estilo
+      const mk = (tag, css, cls, text) => {
+        const n = document.createElement(tag);
+        if (css) n.style.cssText = css;
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      };
+      const box = mk('div', 'font-family:' + FONT + ';padding:4px 5px;border-radius:5px;');
+      box.style.background = ev.color + '1a';
+      box.style.border = '1px solid ' + ev.color;
+      const head = mk(
+        'div',
+        'display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.2px;'
+      );
+      head.style.color = ev.color;
+      const dot = mk('span', 'width:7px;height:7px;border-radius:50%;display:inline-block;');
+      dot.style.background = dotColor;
+      head.append(dot, mk('span', '', 'pi-l1', line1));
+      box.append(
+        head,
+        mk('div', 'font-size:11px;color:var(--sobre-mad-dim, #f5cdb9);text-align:center;margin-top:2px;', 'pi-l2', line2)
+      );
+      if (ev.warn) {
+        box.append(
+          mk('div', 'margin-top:2px;color:var(--laranja, #f0a03c);font-size:11px;font-weight:600;text-align:center;', '', '! ' + ev.warn)
+        );
+      }
+      const row = mk('div', 'display:flex;gap:3px;margin-top:3px;');
+      const aiBtn = mk(
+        'button',
+        'flex:1;cursor:pointer;background:var(--rx-esc, #8d49b8);color:var(--rx-luz, #ffdef0);border:1px solid var(--rx, #ba5ad1);' +
+          'border-radius:5px;padding:3px 4px;font-family:' + FONT + ';font-size:11px;font-weight:700;',
+        'pi-ai-btn',
+        'Auditar Ficha (IA)'
+      );
+      const copyBtn = mk(
+        'button',
+        'cursor:pointer;background:var(--vao2, #462b39);color:var(--sobre-mad-dim, #f5cdb9);border:1px solid var(--vao-luz, #5c3948);' +
+          'border-radius:5px;padding:3px 5px;font-family:' + FONT + ';font-size:11px;font-weight:600;',
+        'pi-ai-copy',
+        'Copiar'
+      );
+      copyBtn.title = 'Copiar o prompt para colar em qualquer IA (nao precisa de API Key)';
+      aiBtn.type = copyBtn.type = 'button';
+      row.append(aiBtn, copyBtn);
+      const aiOut = mk(
+        'div',
+        'margin-top:3px;padding:4px 5px;border-radius:4px;background:var(--vao, #33202b);border:1px solid var(--vao-luz, #5c3948);' +
+          'color:var(--sobre-mad, #fff6ef);font-family:' + FONT + ';font-size:11px;line-height:1.35;',
+        'pi-ai-out',
+        cachedAi
+      );
+      aiOut.style.display = cachedAi ? 'block' : 'none';
+      wrap.replaceChildren(box, row, aiOut);
 
-      wrap.innerHTML =
-        '<div style="font-family:' + FONT + ';padding:4px 5px;border-radius:5px;background:' +
-        ev.color + '1a;border:1px solid ' + ev.color + ';">' +
-          '<div style="display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.2px;color:' + ev.color + ';">' +
-            '<span style="width:7px;height:7px;border-radius:50%;background:' + dotColor + ';display:inline-block;"></span>' +
-            '<span class="pi-l1"></span>' +
-          '</div>' +
-          '<div class="pi-l2" style="font-size:11px;color:var(--sobre-mad-dim, #f5cdb9);text-align:center;margin-top:2px;"></div>' +
-          warnHtml +
-        '</div>' +
-        '<div style="display:flex;gap:3px;margin-top:3px;">' +
-        '<button class="pi-ai-btn" style="flex:1;cursor:pointer;background:var(--rx-esc, #8d49b8);color:var(--rx-luz, #ffdef0);border:1px solid var(--rx, #ba5ad1);border-radius:5px;padding:3px 4px;font-family:' + FONT + ';font-size:11px;font-weight:700;">Auditar Ficha (IA)</button>' +
-        '<button class="pi-ai-copy" title="Copiar o prompt para colar em qualquer IA (nao precisa de API Key)" style="cursor:pointer;background:var(--vao2, #462b39);color:var(--sobre-mad-dim, #f5cdb9);border:1px solid var(--vao-luz, #5c3948);border-radius:5px;padding:3px 5px;font-family:' + FONT + ';font-size:11px;font-weight:600;">Copiar</button>' +
-        '</div>' +
-        '<div class="pi-ai-out" style="display:' + (cachedAi ? 'block' : 'none') + ';margin-top:3px;padding:4px 5px;border-radius:4px;background:var(--vao, #33202b);border:1px solid var(--vao-luz, #5c3948);color:var(--sobre-mad, #fff6ef);font-family:' + FONT + ';font-size:11px;line-height:1.35;"></div>';
-
-      // Textos dinamicos entram como texto puro (sem interpretar HTML)
-      wrap.querySelector('.pi-l1').textContent = line1;
-      wrap.querySelector('.pi-l2').textContent = line2;
-      const aiBtn = wrap.querySelector('.pi-ai-btn');
-      const aiOut = wrap.querySelector('.pi-ai-out');
-      aiOut.textContent = cachedAi;
       aiBtn.onclick = (e) => {
         e.stopPropagation();
         askGemini(item, aiOut);
       };
-      wrap.querySelector('.pi-ai-copy').onclick = (e) => {
+      copyBtn.onclick = (e) => {
         e.stopPropagation();
         copyAiPrompt(item, aiOut);
       };

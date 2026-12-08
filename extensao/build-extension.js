@@ -169,11 +169,12 @@ writeTarget(
     browser_specific_settings: {
       gecko: {
         id: 'pokeidle-market-evaluator@comunidade',
-        // data_collection_permissions exige Firefox 140+
+        // data_collection_permissions exige Firefox 140+ (desktop) e 142+ (Android)
         strict_min_version: '140.0',
         // A ficha do anuncio (conteudo do site) vai para o Google quando o usuario clica em Auditar com chave
         data_collection_permissions: { required: ['websiteContent'] },
       },
+      gecko_android: { strict_min_version: '142.0' },
     },
   })
 );
