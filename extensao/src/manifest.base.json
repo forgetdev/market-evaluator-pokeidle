@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Market Evaluator for PokeIdle",
+  "short_name": "Market Evaluator",
+  "version": "@@VERSION@@",
+  "description": "Preço justo e avaliação de ficha nos cards do Mercado do PokeIdle, com análise opcional por IA (Gemini).",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://pokeidle.io/*", "https://generativelanguage.googleapis.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://pokeidle.io/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://pokeidle.io/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["inject.js"], "matches": ["https://pokeidle.io/*"] }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Market Evaluator for PokeIdle",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  }
+}

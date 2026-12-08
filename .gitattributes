@@ -1,0 +1,4 @@
+# LF sempre: o build procura trechos com 
+ exato
+* text=auto eol=lf
+*.png binary

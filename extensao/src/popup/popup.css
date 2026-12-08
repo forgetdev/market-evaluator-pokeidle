@@ -1,0 +1,29 @@
+/* Paleta do PokeIdle (variaveis :root do jogo). O popup nao roda na pagina, entao os valores sao copiados. */
+:root {
+  --vao: #33202b; --vao2: #462b39; --vao-luz: #5c3948; --vao-dim: #c9a9b4;
+  --sobre-mad: #fff6ef; --sobre-mad-dim: #f5cdb9;
+  --ouro: #e2a93f; --ouro-luz: #ffe9a3;
+  --verde: #6fd08a; --vm-clr: #ef7b62; --vm-esc: #9c3229;
+  --rx: #ba5ad1; --rx-esc: #8d49b8; --rx-luz: #ffdef0;
+  --rar-incomum-esc: #2c7a36; --rar-rara: #1fa5f5;
+  --fonte: "Barlow", Tahoma, Verdana, sans-serif;
+}
+body { width: 320px; margin: 0; padding: 10px 12px; background: var(--vao); color: var(--sobre-mad); font: 13px/1.4 var(--fonte); }
+header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+header b { color: var(--ouro-luz); font-weight: 700; letter-spacing: .2px; }
+section { margin: 10px 0; }
+.row { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.stats { display: flex; gap: 8px; }
+.stats div { flex: 1; background: var(--vao2); border: 1px solid var(--vao-luz); border-radius: 6px; padding: 6px; text-align: center; }
+.stats span { display: block; font-size: 18px; font-weight: 700; color: var(--ouro); }
+.muted { color: var(--vao-dim); }
+.small { font-size: 11px; margin: 4px 0; }
+input[type=password] { flex: 1; background: var(--vao2); color: var(--sobre-mad); border: 1px solid var(--vao-luz); border-radius: 5px; padding: 5px; font-family: inherit; }
+input[type=checkbox] { accent-color: var(--verde); width: 16px; height: 16px; }
+button { cursor: pointer; background: var(--vao-luz); color: var(--sobre-mad); border: none; border-radius: 5px; padding: 6px 8px; font-family: inherit; font-weight: 600; }
+button:hover { filter: brightness(1.15); }
+#saveKey { background: var(--rx-esc); color: var(--rx-luz); }
+#msg.ok { color: var(--verde); }
+#msg.err { color: var(--vm-clr); }
+label { display: block; }
+a { color: var(--ouro-luz); }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PokeIdle Market Evaluator</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <b>PokeIdle Market Evaluator</b>
+    <span><a href="#" id="guide">Como usar</a> <span id="ver" class="muted"></span></span>
+  </header>
+
+  <section class="stats">
+    <div><span id="nSales">-</span><small>vendas na base</small></div>
+    <div><span id="nAlts">-</span><small>alts descartadas</small></div>
+  </section>
+
+  <section>
+    <label class="row">
+      <span>HUD nos cards</span>
+      <input type="checkbox" id="hud">
+    </label>
+    <label class="row" title="Busca vendas por especie automaticamente. Gera requisicoes extras ao servidor do jogo.">
+      <span>Auto-busca por especie</span>
+      <input type="checkbox" id="auto">
+    </label>
+    <p class="muted small">Desligada, a extensao so le o que voce ja navega no mercado (sem trafego extra).</p>
+  </section>
+
+  <section>
+    <label for="key">API Key do Gemini (Google AI Studio)</label>
+    <div class="row">
+      <input type="password" id="key" placeholder="cole a chave aqui" autocomplete="off" spellcheck="false">
+      <button id="saveKey">Salvar</button>
+    </div>
+    <p class="muted small" id="keyStatus"></p>
+    <p class="muted small">Com a chave, o botao Auditar responde direto no card. Sem ela, ele copia o prompt para voce colar em qualquer IA. <a href="#" id="howKey">Como pegar a chave (gratis)</a></p>
+  </section>
+
+  <section class="row">
+    <button id="export">Exportar base (.json)</button>
+    <button id="import">Importar base (.json)</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </section>
+  <p class="small" id="msg"></p>
+
+  <footer class="muted small">Tudo fica salvo neste navegador. A ficha so e enviada ao Google quando voce clica em Auditar.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

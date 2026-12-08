@@ -1,0 +1,9 @@
+# gerado por extensao/build-extension.js (os zips vao para as Releases do GitHub)
+extensao/dist/
+
+# CSVs da pokedex baixados do jogo (o build-pokedex.js os le de fora do repositorio)
+*.csv
+
+node_modules/
+.DS_Store
+Thumbs.db

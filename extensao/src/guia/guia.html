@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do Market Evaluator</title>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">PokeIdle <b>Market Evaluator</b></div>
+  <nav>
+    <a href="#comecar">Começar</a>
+    <a href="#leitura">Ler o card</a>
+    <a href="#avisos">Avisos</a>
+    <a href="#chave" class="nav-destaque">Análise por IA</a>
+    <a href="#barra">Pílula</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <p class="trilha">Guia › Como usar</p>
+  <h1>Preço justo e ficha avaliada, direto no Mercado</h1>
+  <p class="lead">A extensão lê as vendas que o jogo já mostra para você, calcula quanto um pokémon parecido costuma custar e marca cada anúncio da vitrine: se o preço está bom e se a ficha tem algum defeito escondido.</p>
+  <div class="cta">
+    <span>🔑 <b>Dica:</b> cadastre uma API Key gratuita do Google e o botão <b>Auditar Ficha (IA)</b> passa a explicar cada anúncio no próprio card.</span>
+    <a class="botao ouro" href="#chave">Como ativar a análise</a>
+  </div>
+</section>
+
+<section id="comecar" class="bloco">
+  <h2><span class="num">1</span> Começar</h2>
+  <ol class="passos">
+    <li>
+      <b>Abra o Mercado no jogo.</b> Um botão pequeno, <b>Market Evaluator</b>, aparece na barra de filtros do Mercado, ao lado do botão <b>Refresh</b>.
+    </li>
+    <li>
+      <b>Junte vendas para comparar.</b> Na primeira vez os cards mostram <span class="tag cinza">SEM COMP.</span>, porque a extensão ainda não viu vendas parecidas. Para resolver:
+      <ul>
+        <li>navegue pelo <b>Histórico Global</b> do Mercado; cada página vista entra na base;</li>
+        <li>ou abra a pílula e clique em <span class="mini azul">+10 pags</span>, que puxa 10 páginas de uma vez;</li>
+        <li>ou ligue a <b>Auto-busca</b> no ícone da extensão, que procura vendas de cada espécie da vitrine sozinha.</li>
+      </ul>
+    </li>
+    <li>
+      <b>Leia os cards.</b> Cada anúncio ganha um contorno colorido e um quadro com o veredito. A próxima seção explica cada um.
+    </li>
+  </ol>
+  <p class="nota">Tudo que a extensão aprende fica salvo neste navegador. Quanto mais você navega no Mercado, mais precisa ela fica.</p>
+</section>
+
+<section id="leitura" class="bloco">
+  <h2><span class="num">2</span> Ler o card</h2>
+
+  <div class="duas">
+    <div class="exemplo">
+      <div class="hud" style="--c: var(--verde)">
+        <div class="l1"><i class="ponto" style="background: var(--verde)"></i>COMPRA FORTE -40%</div>
+        <div class="l2">Justo 250 gemas | Conf 75% (6)</div>
+      </div>
+      <div class="hud-bt"><span class="bt-ia">Auditar Ficha (IA)</span><span class="bt-copiar">Copiar</span></div>
+    </div>
+    <dl class="partes">
+      <dt>COMPRA FORTE -40%</dt><dd>O veredito e quanto o preço está acima (+) ou abaixo (−) do preço justo.</dd>
+      <dt>Justo 250 gemas</dt><dd>O preço que pokémons parecidos (espécie, nível, nota, potência) costumam ter nas vendas recentes.</dd>
+      <dt>Conf 75% (6)</dt><dd>A confiança da estimativa e quantas vendas parecidas foram usadas.</dd>
+      <dt>Bolinha</dt><dd><i class="ponto" style="background: var(--verde)"></i> confiança alta · <i class="ponto" style="background: var(--seta)"></i> média (aparece <b>~Aprox</b>) · <i class="ponto" style="background: var(--rar-mitica)"></i> poucos dados.</dd>
+    </dl>
+  </div>
+
+  <h3>Os vereditos</h3>
+  <table class="tabela">
+    <tr><td><span class="tag" style="--c: var(--verde)">COMPRA FORTE</span></td><td>Bem abaixo do preço justo e sem defeito grave na ficha.</td></tr>
+    <tr><td><span class="tag" style="--c: var(--rar-rara)">JUSTO</span></td><td>Dentro da faixa normal do mercado.</td></tr>
+    <tr><td><span class="tag" style="--c: var(--vermelho)">CARO</span></td><td>Bem acima do que pokémons parecidos custam.</td></tr>
+    <tr><td><span class="tag" style="--c: var(--laranja)">BARATO (DEFEITO)</span></td><td>Está barato <b>porque</b> tem um defeito sério: IV baixo no ataque principal ou, em tanks, nas defesas. Não é pechincha para farmar.</td></tr>
+    <tr><td><span class="tag" style="--c: var(--rar-mitica)">PEÇA ÚNICA</span></td><td>Pokémon raro demais para ter comparação (nível altíssimo, lendário, refino alto, troféus). O card mostra o valor mínimo dos extras (AoE, Z-Move, refino).</td></tr>
+    <tr><td><span class="tag" style="--c: var(--vao-dim)">SEM COMP.</span></td><td>Ainda não há vendas parecidas na base. Navegue no Histórico Global ou use <b>+10 pags</b>.</td></tr>
+  </table>
+  <p class="nota">Com confiança média (<b>~Aprox</b>), a extensão só dá COMPRA FORTE ou CARO quando a diferença é grande, para não errar com poucas vendas.</p>
+</section>
+
+<section id="avisos" class="bloco">
+  <h2><span class="num">3</span> Avisos da ficha</h2>
+  <p>Abaixo do veredito pode aparecer uma linha laranja começando com <b class="laranja">!</b>. Ela aponta o que a nota do jogo não mostra:</p>
+  <table class="tabela">
+    <tr><td><code>ATK:7</code> <code>SPA:7</code></td><td>IV baixo (abaixo de 12) no ataque que a espécie usa. Físicos usam ATK, especiais usam SP.ATK. O pokémon vai dar pouco dano.</td></tr>
+    <tr><td><code>SPD:9</code></td><td>IV de Speed baixo: Investida mais lenta e menos redução na recarga dos golpes.</td></tr>
+    <tr><td><code>HP:4</code> <code>DEF:3</code> <code>SP.DEF:2</code></td><td>Buraco defensivo (IV 5 ou menos). Em espécies <b>tank</b>, qualquer defesa abaixo de 12 já conta.</td></tr>
+    <tr><td><code>Q fraca:0.95</code></td><td>Qualidade abaixo de 1.0, entre os 10% piores nascimentos.</td></tr>
+  </table>
+  <p class="nota">A extensão conhece os stats base e os golpes de todas as 1.285 espécies. Por isso sabe se um pokémon é físico, especial ou misto, e se é um <b>tank</b> (como Chansey, Toxapex e Skarmory): nesses, o IV de ataque não importa e o que vale são HP, DEF e SP.DEF.</p>
+</section>
+
+<section id="chave" class="bloco destaque">
+  <h2><span class="num ouro">4</span> Análise por IA</h2>
+  <p>O botão <b>Auditar Ficha (IA)</b> funciona de dois jeitos:</p>
+  <div class="duas">
+    <div class="modo">
+      <h3>Sem API Key</h3>
+      <p>O botão <b>copia</b> um texto pronto com a ficha, as regras do jogo e as vendas parecidas. Você cola no Gemini, ChatGPT ou Claude e pergunta lá.</p>
+      <div class="hud-saida verde">✓ Prompt copiado. Cole no Gemini, ChatGPT ou Claude.</div>
+    </div>
+    <div class="modo com-chave">
+      <h3>Com API Key <span class="selo">recomendado</span></h3>
+      <p>A análise aparece <b>direto no card</b>, em segundos, sem sair do jogo: o que a ficha tem de bom ou ruim, os IVs que pesam e se o preço vale.</p>
+      <div class="hud-saida">Ficha boa: SP.ATK 29/32 e SPD 32/32. Preço 40% abaixo das vendas parecidas: COMPRA FORTE.</div>
+    </div>
+  </div>
+
+  <h3>Como pegar a chave (grátis)</h3>
+  <ol class="passos">
+    <li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>aistudio.google.com/apikey</b></a> e entre com sua conta Google.</li>
+    <li>Clique em <b>Create API key</b> (Criar chave de API). Se pedir um projeto, aceite o que ele sugerir.</li>
+    <li>Copie a chave que aparece. Ela começa com <code>AIza</code>.</li>
+    <li>No Mercado, clique na botão <b>Market Evaluator</b> ao lado do Refresh (ou no ícone da extensão na barra do navegador).</li>
+    <li>Cole no campo <b>API Key</b> e clique em <b>Salvar</b>.</li>
+    <li>Pronto: no Mercado, clique em <b>Auditar Ficha (IA)</b> em qualquer card.</li>
+  </ol>
+  <div class="aviso">
+    <b>Bom saber</b>
+    <ul>
+      <li>O Google oferece uma cota gratuita, com limite de uso por minuto e por dia. Para auditar fichas no dia a dia ela costuma bastar.</li>
+      <li>A chave fica salva só neste navegador. Ela só é enviada ao Google, junto com a ficha, quando você clica em Auditar.</li>
+      <li>No nível gratuito, o Google pode usar o que é enviado (a ficha e as vendas parecidas, sem nicks) para melhorar os produtos dele. No nível pago, não.</li>
+      <li>Não compartilhe sua chave. Se ela vazar, apague e crie outra no mesmo site.</li>
+      <li>Erro com <b>400</b> ou <b>403</b> quase sempre é chave copiada errada ou desativada. Erro <b>429</b> é limite da cota: espere um pouco.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="barra" class="bloco">
+  <h2><span class="num">5</span> A pílula do Mercado</h2>
+  <p>A extensão fica encaixada na barra de filtros do Mercado, ao lado do <b>Refresh</b>, e some quando o Mercado fecha: nada fica por cima do jogo ou do chat. <b>Clique</b> na pílula para abrir o menu; clique fora para fechar.</p>
+  <div class="barra-demo"><span class="pilula"><i class="ponto" style="background: var(--verde)"></i><b class="ouro-txt">Market Evaluator</b> <span class="dim">▸</span></span></div>
+  <p class="nota">A bolinha fica verde com o HUD ligado, amarela enquanto busca vendas e cinza com o HUD desligado.</p>
+  <table class="tabela">
+    <tr><td><span class="mini azul">+10 pags</span></td><td>Puxa as 10 páginas mais recentes do Histórico Global.</td></tr>
+    <tr><td><span class="mini verde-bt">HUD</span></td><td>Liga ou desliga as marcações nos cards.</td></tr>
+    <tr><td><span class="mini roxo-cz">Auto</span></td><td>Auto-busca por espécie. Desligada, a extensão só lê o que você navega e não envia nada extra ao servidor do jogo.</td></tr>
+    <tr><td><span class="mini neutro">Exportar</span> <span class="mini neutro">Importar</span></td><td>Backup da base de vendas (veja a seção 6).</td></tr>
+    <tr><td><span class="mini vm">Zerar base</span></td><td>Apaga todas as vendas guardadas. Pede um segundo clique para confirmar.</td></tr>
+    <tr><td><b>API Key</b></td><td>Campo para colar a chave do Gemini direto no jogo, sem abrir o ícone da extensão.</td></tr>
+  </table>
+  <p class="nota">As mesmas opções ficam no ícone da extensão na barra do navegador.</p>
+</section>
+
+<section id="backup" class="bloco">
+  <h2><span class="num">6</span> Backup da base</h2>
+  <p><b>Exportar</b> baixa um arquivo <code>.json</code> com todas as vendas. <b>Importar</b> soma um arquivo desses à sua base, sem duplicar. Os nicks de vendedor e comprador nunca são guardados, então o arquivo pode ser compartilhado.</p>
+  <p class="nota">No Firefox, o botão Importar do ícone abre uma aba própria: o seletor de arquivos fecharia a janelinha.</p>
+</section>
+
+<section id="duvidas" class="bloco">
+  <h2><span class="num">7</span> Dúvidas comuns</h2>
+  <details><summary>Todos os cards mostram SEM COMP.</summary><p>A base ainda está vazia ou não tem vendas parecidas. Navegue no Histórico Global ou use <b>+10 pags</b> na pílula. Pokémons raros (nível muito alto, shiny com poucas vendas) podem continuar sem comparação.</p></details>
+  <details><summary>A pílula aparece, mas os cards ficam sem marcação</summary><p>Recarregue a página do jogo (F5). Se usava a versão userscript no Tampermonkey, desative-a: as duas juntas atrapalham. No Firefox, confira se a extensão tem permissão para o site pokeidle.io (ícone 🧩 › permitir no site).</p></details>
+  <details><summary>Por que um pokémon barato aparece como BARATO (DEFEITO)?</summary><p>O preço baixo é explicado por um defeito real, como IV de ataque muito baixo. A nota do jogo não mostra isso, então a extensão avisa para você não comprar achando que é pechincha.</p></details>
+  <details><summary>A IA discordou do card</summary><p>O card compara com vendas parecidas; a IA lê a ficha inteira. Se discordar, ela explica o motivo. Com confiança média (~Aprox), trate os dois como estimativa.</p></details>
+  <details><summary>Uso o PokeIdle pelo Hubzy</summary><p>No Hubzy, instale por <b>Outras formas de instalar › Arquivo .crx ou .zip</b> (ou <b>Pasta da extensão</b>). Se o ícone da extensão não aparecer lá, use a botão <b>Market Evaluator</b> na barra do Mercado: ela tem todas as opções, inclusive o campo da API Key.</p></details>
+  <details><summary>A extensão pode me banir?</summary><p>Ela só lê as mensagens de mercado que o jogo já envia para sua tela. Com a Auto-busca desligada (padrão), não manda nada extra ao servidor. Ligada, faz buscas com intervalo entre elas, como se você mesmo pesquisasse.</p></details>
+</section>
+
+<section id="privacidade" class="bloco">
+  <h2><span class="num">8</span> Privacidade</h2>
+  <ul class="lista">
+    <li>Não há servidor nosso, telemetria nem rastreamento.</li>
+    <li>Vendas, preferências e API Key ficam só no armazenamento deste navegador.</li>
+    <li>A ficha só sai do navegador quando você clica em Auditar com uma chave cadastrada, e vai direto para o Google Gemini.</li>
+  </ul>
+  <p class="nota">A política completa está no arquivo PRIVACY.md da extensão.</p>
+</section>
+
+</main>
+
+<footer>PokeIdle Market Evaluator · extensão não oficial, feita pela comunidade · não é afiliada ao PokeIdle</footer>
+</body>
+</html>
